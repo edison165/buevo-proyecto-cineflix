@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Películas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<!-- ===== VIDEO FONDO LOGIN ===== -->
+<div class="video-background" id="videoLogin">
+    <video autoplay muted loop playsinline>
+        <source src="https://cdn.coverr.co/videos/coverr-cinema-projector-5175/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>CINEFLIX</h1>
+        <p>Películas, series y más ilimitado</p>
+        <button class="btn btn-danger btn-lg" onclick="mostrarLogin()">
+            Iniciar Sesión
+        </button>
+    </div>
+</div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-film"></i> CineFlix
+            </span>
+
+            <div class="d-flex gap-2">
+                <button id="btnAgregar" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalPelicula">
+                    <i class="bi bi-plus-circle"></i> Agregar Película
+                </button>
+
+                <button id="btnLogout" class="btn btn-danger">
+                    
+                </button>
+
+                <button id="btnLogin" class="btn btn-primary">
+                    
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section id="netflixBanner" class="netflix-banner">
+    <div class="netflix-overlay"></div>
+    <div class="netflix-banner-content">
+        <h1 id="bannerTitulo">Película Destacada</h1>
+        <p id="bannerDescripcion">Descripción destacada</p>
+        <button class="btn btn-danger">
+            ▶ Ver Ahora
+        </button>
+    </div>
+</section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+     <section id="loginSection" class="login-container">
+    <div class="login-card">
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#loginTab">
+                    Iniciar Sesión
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#registroTab">
+                    Registrarse
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- LOGIN -->
+            <div class="tab-pane fade show active" id="loginTab">
+                <input type="email" id="loginEmail" class="form-control mb-2" placeholder="Correo">
+                <input type="password" id="loginPassword" class="form-control mb-3" placeholder="Contraseña">
+                <button class="btn btn-primary w-100" onclick="hacerLogin()">
+                    Ingresar
+                </button>
+            </div>
+
+            <!-- REGISTRO -->
+            <div class="tab-pane fade" id="registroTab">
+                <input type="text" id="regNombre" class="form-control mb-2" placeholder="Nombre">
+                <input type="email" id="regEmail" class="form-control mb-2" placeholder="Correo">
+                <input type="password" id="regPassword" class="form-control mb-3" placeholder="Contraseña">
+                <button class="btn btn-success w-100" onclick="hacerRegistro()">
+                    Registrarse
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <main id="mainContent" class="py-4">
+
+        <!-- BUSCADOR Y FILTRO -->
+        <section class="container mb-4" id="search-section">
+            <div class="banner-principal">
+    <div class="banner-text">
+        <h2>Película Destacada</h2>
+        <p>Disfruta del mejor contenido en calidad HD ilimitado.</p>
+        <button class="btn btn-light">Reproducir</button>
+    </div>
+</div>
+             <div class="container my-4">
+               <div class="row g-3">
+                  <div class="col-md-6">
+                    <input placeholder="Buscar película..." type="text" id="inputBuscar" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select" id="selectGenero">
+                        <option value="">todos los generos</option>
+                        <option value="Accion">Accion</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Comedia">Comedia</option>
+                        <option value="Ciencia Ficción">Ciencia Ficción</option>
+                        <option value="Terror">Terror</option>
+                        <option value="Aventura">Aventura</option>
+                        <option value="Animado">Animado</option>
+                
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDER -->
+        <section class="container mb-5">
+            <h4 class="mb-3">Películas Recientes</h4>
+
+            <div id="sliderPeliculas" class="position-relative">
+                <button type="button" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y"
+                    onclick="scrollSlider(-1)">
+                    ❮
+                </button>
+
+                <div id="carouselMovies" class="d-flex gap-3 overflow-auto px-5">
+                    <!-- Dinámico -->
+                </div>
+
+                <button type="button" class="btn btn-dark position-absolute top-50 end-0 translate-middle-y"
+                    onclick="scrollSlider(1)">
+                    ❯
+                </button>
+            </div>
+        </section>
+
+        <!-- GRID -->
+        <section class="container">
+            <h4 class="mb-3">Todas las Películas</h4>
+
+            <div id="gridPeliculas" class="row g-4">
+            <!-- Dinámico -->
+         </div>
+
+            <div id="sinResultados" class="alert alert-info text-center mt-4" style="display: none;">
+                <i class="bi bi-search"></i> No se encontraron películas
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PELÍCULA -->
+    <div class="modal fade" id="modalPelicula" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitulo">Agregar Película</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formPelicula">
+
+                        <div class="mb-3">
+                            <label class="form-label">Título</label>
+                            <input type="text" class="form-control" id="inputTitulo" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Género</label>
+                            <select class="form-select" id="inputGenero" required>
+                                <option value="">Seleccione género</option>
+                                <option value="Acción">Acción</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Comedia">Comedia</option>
+                                <option value="Ciencia Ficción">Ciencia Ficción</option>
+                                <option value="Terror">Terror</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Animado">Animado</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Director</label>
+                            <input type="text" class="form-control" id="inputDirector" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Año</label>
+                            <input type="number" class="form-control" id="inputAno" min="1900" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Calificación (1-10)</label>
+                            <input type="number" class="form-control" id="inputCalificacion" min="1" max="10" step="0.1"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" id="inputDescripcion" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">URL de Imagen</label>
+                            <input type="url" class="form-control" id="inputImagen" required>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-primary" id="btnGuardarPelicula">Guardar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<!-- MODAL DETALLE -->
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bg-dark text-white">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle Película</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <img id="detalleImagen" class="img-fluid mb-3">
+        <h3 id="detalleTitulo"></h3>
+        <p id="detalleDescripcion"></p>
+        <p><strong>Director:</strong> <span id="detalleDirector"></span></p>
+        <p><strong>Año:</strong> <span id="detalleAno"></span></p>
+        <p><strong>Calificación:</strong> ⭐ <span id="detalleCalificacion"></span></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="localstorage.js"></script>
+</body>
+
+</html>
